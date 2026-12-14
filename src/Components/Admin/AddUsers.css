@@ -1,0 +1,290 @@
+.add-users{
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 76px);
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem;
+  color: #23384d;
+  background:
+    radial-gradient(ellipse at 8% 15%, rgba(255, 190, 122, .2), transparent 30%),
+    radial-gradient(ellipse at 92% 84%, rgba(106, 156, 139, .18), transparent 32%),
+    #f7f8f6;
+}
+
+.add-users::before,
+.add-users::after{
+  position: absolute;
+  z-index: -1;
+  width: clamp(180px, 30vw, 340px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(49, 93, 76, .1);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  animation: add-users-orbit 24s linear infinite;
+}
+
+.add-users::before{
+  top: -14%;
+  left: -9%;
+}
+
+.add-users::after{
+  right: -12%;
+  bottom: -20%;
+  width: clamp(240px, 40vw, 460px);
+  animation-direction: reverse;
+  animation-duration: 32s;
+}
+
+.add-users > h1{
+  width: min(100%, 620px);
+  margin: 0 auto 1.75rem;
+  color: #183b4e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  animation: add-users-enter .5s both;
+}
+
+.add-users > h1::after{
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin-top: .75rem;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ed925a, #6a9c8b);
+  content: "";
+}
+
+.add-users .formbox{
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid rgba(232, 233, 228, .95);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 22px 60px rgba(27, 55, 66, .1);
+  animation: add-users-enter .65s .08s both;
+  backdrop-filter: blur(12px);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.add-users .formbox:focus-within{
+  border-color: rgba(106, 156, 139, .5);
+  box-shadow: 0 24px 64px rgba(27, 55, 66, .13), 0 0 0 4px rgba(106, 156, 139, .1);
+}
+
+.add-users .head{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.add-users .head h3{
+  color: #385248;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.add-users .close{
+  flex: 0 0 auto;
+}
+
+.add-users .close button{
+  display: grid;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #e2e7e1;
+  border-radius: 50%;
+  color: #53665d;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(27, 55, 66, .1);
+  cursor: pointer;
+  place-items: center;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .25s ease;
+}
+
+.add-users .close button:hover{
+  border-color: #e4b7ad;
+  background: #fff3f0;
+  box-shadow: 0 8px 20px rgba(166, 62, 53, .16);
+  transform: rotate(90deg) scale(1.08);
+}
+
+.add-users .close button:active{
+  transform: rotate(90deg) scale(.94);
+}
+
+.add-users .close button:focus-visible{
+  outline: 3px solid rgba(49, 93, 76, .25);
+  outline-offset: 3px;
+}
+
+.add-users form{
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.add-users form label{
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  color: #385248;
+  font-size: .85rem;
+  font-weight: 700;
+  animation: add-users-field-enter .45s both;
+  transition: transform .2s ease;
+}
+
+.add-users form label:focus-within{
+  transform: translateX(3px);
+}
+
+.add-users form label:nth-child(1){ animation-delay: 80ms; }
+.add-users form label:nth-child(2){ animation-delay: 120ms; }
+.add-users form label:nth-child(3){ animation-delay: 160ms; }
+.add-users form label:nth-child(4){ animation-delay: 200ms; }
+.add-users form label:nth-child(5){ animation-delay: 240ms; }
+.add-users form label:nth-child(6){ animation-delay: 280ms; }
+
+.add-users input{
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: .85rem 1rem;
+  border: 1px solid #dfe5df;
+  border-radius: 9px;
+  color: #293d4d;
+  background: #fbfcfa;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 400;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.add-users input::placeholder{
+  color: #9aa59f;
+}
+
+.add-users input:hover{
+  border-color: #b7c9bd;
+}
+
+.add-users input:focus{
+  border-color: #6a9c8b;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(106, 156, 139, .15);
+}
+
+.add-users input:user-invalid{
+  border-color: #c75c55;
+  background: #fff9f8;
+  box-shadow: 0 0 0 3px rgba(199, 92, 85, .12);
+}
+
+.add-users input:user-valid{
+  border-color: #6a9c8b;
+  background: #f8fcf9;
+  box-shadow: 0 0 0 3px rgba(106, 156, 139, .12);
+}
+
+.add-users form > button{
+  min-height: 46px;
+  align-self: flex-end;
+  padding: .75rem 1.25rem;
+  border: 1px solid #315d4c;
+  border-radius: 8px;
+  color: #fff;
+  background: #315d4c;
+  box-shadow: 0 5px 13px rgba(49, 93, 76, .14);
+  cursor: pointer;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.add-users form > button:hover{
+  border-color: #244b3b;
+  background: #244b3b;
+  box-shadow: 0 8px 18px rgba(49, 93, 76, .22);
+  transform: translateY(-2px);
+}
+
+.add-users form > button:active{
+  transform: translateY(0);
+}
+
+.add-users input:focus-visible,
+.add-users form > button:focus-visible{
+  outline: 3px solid rgba(49, 93, 76, .25);
+  outline-offset: 3px;
+}
+
+@keyframes add-users-enter{
+  from{
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes add-users-field-enter{
+  from{
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes add-users-orbit{
+  to{
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px){
+  .add-users{
+    padding: 2rem 1rem;
+  }
+
+  .add-users > h1{
+    margin-bottom: 1.25rem;
+  }
+
+  .add-users form > button{
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .add-users::before,
+  .add-users::after,
+  .add-users > h1,
+  .add-users .formbox,
+  .add-users form label{
+    animation: none;
+  }
+
+  .add-users form label,
+  .add-users input,
+  .add-users form > button,
+  .add-users .close button,
+  .add-users .formbox{
+    transition: none;
+  }
+}

@@ -1,0 +1,39 @@
+.admin-orders {
+  width: min(100% - 2rem, 1100px);
+  margin: 3rem auto;
+  color: #244b3b;
+}
+
+.admin-orders-header {
+  margin-bottom: 2rem;
+}
+
+.admin-orders-header p {
+  margin: 0 0 .5rem;
+  color: #6a9c8b;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.admin-orders-header h1 {
+  margin: 0 0 .5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.admin-orders-empty {
+  padding: 3rem 1.5rem;
+  border: 1px solid #e2e7e1;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.admin-orders-empty h2 {
+  margin: 0 0 .5rem;
+}
+
+.admin-orders-empty p {
+  margin: 0;
+  color: #68756d;
+}
