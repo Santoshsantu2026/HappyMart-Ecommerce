@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import './Cart.css'
 
-const PAYMENT_API_URL = `${import.meta.env.VITE_PAYMENT_API_URL || 'http://localhost:5000/api'}/payments`
+const PAYMENT_API_URL = `${import.meta.env.VITE_PAYMENT_API_URL || 'http:///api'}/payments`
 const RAZORPAY_CHECKOUT_URL = 'https://checkout.razorpay.com/v1/checkout.js'
 
 const loadRazorpayCheckout = () =>
